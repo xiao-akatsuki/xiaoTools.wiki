@@ -67,6 +67,8 @@ boolean returnValue = StrUtil.isEmptyIfStr(Object value);
 ### Specific Example
 
 ```java
+import com.xiaoTools.util.strUtil.StrUtil;
+
 public void isEmptyIfStr(){
 		String a = "";
 		String b = " ";
@@ -82,6 +84,8 @@ public void isEmptyIfStr(){
 ```
 
 ## trim
+
+### method introduce
 
 - method name : **trim**.
 
@@ -99,7 +103,9 @@ StrUtil.trim(String[] values);
 ### Specific Example
 
 ```java
-public void test_trim(){
+import com.xiaoTools.util.strUtil.StrUtil;
+
+public void trim(){
 		String a = " a ";
 		// is ` a ` length --> 3
 		System.out.println( "is ` a ` length --> " + a.length());
@@ -126,6 +132,8 @@ String returnValue = StrUtil.string(Object value);
 ### Specific Example
 
 ```java
+import com.xiaoTools.util.strUtil.StrUtil;
+
 public void string(){
 		ArrayList<String> a = new ArrayList<String>(2);
 
@@ -136,5 +144,66 @@ public void string(){
 		System.out.println( "is `a` size --> " + a.size());
 		//`a` after striing length --> 6
 		System.out.println( "`a` after striing length --> " + StrUtil.string(a).length());
+}
+```
+
+## hasBlank
+
+### method introduce
+
+- method name : **boolean**.
+- method significance: *Specifies whether the string array contains an empty string.*
+- method param : CharSequence... strs
+- method return : boolean
+
+### Simple Example
+
+```java
+boolean returnValue = StrUtil.hasBlank(CharSequence... strs);
+```
+
+### Specific Example
+
+```java
+import com.xiaoTools.util.strUtil.StrUtil;
+
+public void hasBlank(){
+		String a = "";
+		String b = "b";
+
+		// is `a` blank --> true
+		System.out.println( "is `a` blank --> " + StrUtil.hasBlank(a));
+		// is `b` blank --> false
+		System.out.println( "is `b` blank --> " + StrUtil.hasBlank(b));
+}
+```
+
+## removeSuffix
+
+### method introduce
+
+- method name : **removeSuffix**.
+- method significance: *Remove the specified suffix*
+- method param : CharSequence str, CharSequence suffix
+- method return : String 
+
+### Simple Example
+
+```java
+String returnValue = StrUtil.removeSuffix(CharSequence str, CharSequence suffix);
+```
+
+### Specific Example
+
+```java
+import com.xiaoTools.util.strUtil.StrUtil;
+
+public void removeSuffix(){
+		String a = "abc.jpg";
+
+		// `a` is --> abc.jpg
+		System.out.println( " `a` is --> " + a);
+		// `a` is remove suffix --> abc
+		System.out.println( " `a` is remove suffix --> " + StrUtil.removeSuffix(a, ".jpg"));
 }
 ```
