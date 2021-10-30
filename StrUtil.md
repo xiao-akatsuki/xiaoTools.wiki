@@ -11,7 +11,7 @@ These methods are
 
 next, let's see how to use each method.
 
-## whether the string is blank
+## isBlankIfStr
 
 ### method introduce
 
@@ -47,4 +47,36 @@ public void isBlankIfStr(){
 }
 ```
 
+##  isEmptyIfStr
 
+### method introduce
+
+- method name : **isEmptyIfStr**.
+
+- method significance: *If the object is a string, is it an empty string. *
+
+- method param : Object value
+- method return : boolean
+
+### Simple Example
+
+```java
+boolean returnValue = StrUtil.isEmptyIfStr(Object value);
+```
+
+### Specific Example
+
+```java
+public void isEmptyIfStr(){
+		String a = "";
+		String b = " ";
+		String c = "hello xiaoTools";
+
+		// is 'a' empty --> true
+		System.out.println( " is 'a' empty --> " + StrUtil.isEmptyIfStr(a));
+		// is 'b' empty --> false
+		System.out.println( " is 'b' empty --> " + StrUtil.isEmptyIfStr(b));
+		// is 'c' empty --> false
+		System.out.println( " is 'c' empty --> " + StrUtil.isEmptyIfStr(c));
+}
+```
