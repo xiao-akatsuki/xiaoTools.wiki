@@ -44,7 +44,7 @@ public void isBlankIfStr(){
 		System.out.println(" is 'b' blank --> " + StrUtil.isBlankIfStr(b));
 		// is 'c' blank --> false
 		System.out.println(" is 'c' blank --> " + StrUtil.isBlankIfStr(c));
-	}
+}
 ```
 
 
