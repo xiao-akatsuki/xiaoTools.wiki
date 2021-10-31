@@ -101,7 +101,7 @@ this is a method based on a lot of inspiration. I believe all students will find
 
 ```java
 public void format(){
-  	//this is format method
+  		//this is format method
 		System.out.println(StrUtil.format("{} is {} method","this","format"));
 }
 ```
