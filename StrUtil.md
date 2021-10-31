@@ -4,206 +4,107 @@ This is a more convenient operation for String. Allows us to complete our needs 
 
 These methods are
 
-- whether the string is blank
-- convert object to string
-- similarity of two strings
+- hasBlank
+- removePrefix
+- subString
+- format
 - ......
 
 next, let's see how to use each method.
 
-## isBlankIfStr
+## Method
 
-### method introduce
+### 1. hasBlank and hasEmpty
 
-- method name : **isBlankIfStr**.
+#### Introduce
 
-- method significance: *If the object is String and empty, it returns True, otherwise it returns False.*
+It is to give some strings and return true if there are empty ones. It is often used to judge whether many fields are empty (such as web form data).
 
-- method param : Object value
-- method return : boolean
+The difference between these two methods is that `hasEmpty` only judges whether it is a null or an empty string (""), and` hasBlank` will also count invisible characters as empty. The same is true for `isEmpty` and `isBlank`.
 
-### Simple Example
-
-```java
-boolean returnValue = StrUtil.isBlankIfStr(Object value);
-```
-
-### Specific Example
+#### Example
 
 ```java
-import com.xiaoTools.util.strUtil.StrUtil;
-
-public void isBlankIfStr(){
+public void empty_and_blank(){
 		String a = "";
 		String b = " ";
-		String c = "hello xiaoTools";
+		String c = "hello world";
+		String d = "hello";
 
-		// is 'a' blank --> true
-		System.out.println(" is 'a' blank --> " + StrUtil.isBlankIfStr(a));
-		// is 'b' blank --> true
-		System.out.println(" is 'b' blank --> " + StrUtil.isBlankIfStr(b));
-		// is 'c' blank --> false
-		System.out.println(" is 'c' blank --> " + StrUtil.isBlankIfStr(c));
+		// is `a` hasEmpty --> true
+		System.out.println( "is `a` hasEmpty --> " + StrUtil.hasEmpty(a));
+		// is `b` hasEmpty --> false
+		System.out.println( "is `b` hasEmpty --> " + StrUtil.hasEmpty(b));
+		// is `c` hasEmpty --> false
+		System.out.println( "is `c` hasEmpty --> " + StrUtil.hasEmpty(c));
+		// is `d` hasEmpty --> false
+		System.out.println( "is `d` hasEmpty --> " + StrUtil.hasEmpty(d));
+
+		// is `a` hasBlank --> true
+		System.out.println( "is `a` hasBlank --> " + StrUtil.hasBlank(a));
+		// is `b` hasBlank --> true
+		System.out.println( "is `b` hasBlank --> " + StrUtil.hasBlank(b));
+		// is `c` hasBlank --> false
+		System.out.println( "is `c` hasBlank --> " + StrUtil.hasBlank(c));
+		// is `d` hasBlank --> false
+		System.out.println( "is `d` hasBlank --> " + StrUtil.hasBlank(d));
 }
 ```
 
-##  isEmptyIfStr
+### 2. removePrefix and removeSuffix
 
-### method introduce
+#### Introduce
 
-- method name : **isEmptyIfStr**.
+This is how to remove String prefix and suffix.
 
-- method significance: *If the object is a string, is it an empty string.*
+can be used to remove the suffix of the file name.
 
-- method param : Object value
-- method return : boolean
-
-### Simple Example
+#### Example
 
 ```java
-boolean returnValue = StrUtil.isEmptyIfStr(Object value);
-```
-
-### Specific Example
-
-```java
-import com.xiaoTools.util.strUtil.StrUtil;
-
-public void isEmptyIfStr(){
-		String a = "";
-		String b = " ";
-		String c = "hello xiaoTools";
-
-		// is 'a' empty --> true
-		System.out.println( " is 'a' empty --> " + StrUtil.isEmptyIfStr(a));
-		// is 'b' empty --> false
-		System.out.println( " is 'b' empty --> " + StrUtil.isEmptyIfStr(b));
-		// is 'c' empty --> false
-		System.out.println( " is 'c' empty --> " + StrUtil.isEmptyIfStr(c));
+public void removePrefix_and_removeSuffix(){
+		String fileName = "portrait.jpg";
+		// is `fileName` removeSuffix --> portrait
+		System.out.println(StrUtil.removeSuffix( "is `fileName` removeSuffix --> " + fileName, ".jpg"));
 }
 ```
 
-## trim
+### 3. subString
 
-### method introduce
+#### Introduce
 
-- method name : **trim**.
+of course, some students may say that there is already a subString, why is there a similar method in xiaoTools, because subString will display too many abnormalities and need to judge by yourself, so we made a subString method to intercept characters string
 
-- method significance: *Remove all leading and trailing spaces from the given string array.*
-
-- method param : String[] values
-- method return : void
-
-### Simple Example
+#### Example
 
 ```java
-StrUtil.trim(String[] values);
-```
+public void subString(){
+		String a = "abcdefg";
 
-### Specific Example
-
-```java
-import com.xiaoTools.util.strUtil.StrUtil;
-
-public void trim(){
-		String a = " a ";
-		// is ` a ` length --> 3
-		System.out.println( "is ` a ` length --> " + a.length());
-		// `a` after trim length --> 1
-		System.out.println( "`a` after trim length --> " + StrUtil.trim(a).length());
+		// `a` subString 2 and 3 --> c
+		System.out.println( "`a` subString 2 and 3 --> " + StrUtil.subString(a, 2, 3));
+		// `a` subString -1 and 1 --> bcdef
+		System.out.println( "`a` subString -1 and 1 --> " + StrUtil.subString(a, -1, 1));
+		// `a` subString 2 and -3 --> cd
+		System.out.println( "`a` subString 2 and -3 --> " + StrUtil.subString(a, 2, -3));
 }
 ```
 
-## string
+### 4. format
 
-### method introduce
+#### Introduce
 
-- method name : **string**.
-- method significance: *RConvert object to string*
-- method param : Object value
-- method return : String
+this is a method based on a lot of inspiration. I believe all students will find the beauty of this method.
 
-### Simple Example
+#### Example
 
 ```java
-String returnValue = StrUtil.string(Object value);
-```
-
-### Specific Example
-
-```java
-import com.xiaoTools.util.strUtil.StrUtil;
-
-public void string(){
-		ArrayList<String> a = new ArrayList<String>(2);
-
-		a.add("1");
-		a.add("2");
-
-		//is `a` size --> 2
-		System.out.println( "is `a` size --> " + a.size());
-		//`a` after striing length --> 6
-		System.out.println( "`a` after striing length --> " + StrUtil.string(a).length());
+public void format(){
+  	//this is format method
+		System.out.println(StrUtil.format("{} is {} method","this","format"));
 }
 ```
 
-## hasBlank
+### 5. more
 
-### method introduce
-
-- method name : **boolean**.
-- method significance: *Specifies whether the string array contains an empty string.*
-- method param : CharSequence... strs
-- method return : boolean
-
-### Simple Example
-
-```java
-boolean returnValue = StrUtil.hasBlank(CharSequence... strs);
-```
-
-### Specific Example
-
-```java
-import com.xiaoTools.util.strUtil.StrUtil;
-
-public void hasBlank(){
-		String a = "";
-		String b = "b";
-
-		// is `a` blank --> true
-		System.out.println( "is `a` blank --> " + StrUtil.hasBlank(a));
-		// is `b` blank --> false
-		System.out.println( "is `b` blank --> " + StrUtil.hasBlank(b));
-}
-```
-
-## removeSuffix
-
-### method introduce
-
-- method name : **removeSuffix**.
-- method significance: *Remove the specified suffix*
-- method param : CharSequence str, CharSequence suffix
-- method return : String 
-
-### Simple Example
-
-```java
-String returnValue = StrUtil.removeSuffix(CharSequence str, CharSequence suffix);
-```
-
-### Specific Example
-
-```java
-import com.xiaoTools.util.strUtil.StrUtil;
-
-public void removeSuffix(){
-		String a = "abc.jpg";
-
-		// `a` is --> abc.jpg
-		System.out.println( " `a` is --> " + a);
-		// `a` is remove suffix --> abc
-		System.out.println( " `a` is remove suffix --> " + StrUtil.removeSuffix(a, ".jpg"));
-}
-```
+**to learn more, refer to the API documentation**
