@@ -8,6 +8,7 @@ These methods are
 - removePrefix
 - subString
 - format
+- eval
 - ......
 
 next, let's see how to use each method.
@@ -100,11 +101,27 @@ this is a method based on a lot of inspiration. I believe all students will find
 
 ```java
 public void format(){
-  	        //this is format method
+  	//this is format method
 		System.out.println(StrUtil.format("{} is {} method","this","format"));
 }
 ```
 
-### 5. more
+### 5. eval
+
+#### Introduce
+
+I don’t know if you are very envious of the eval method in `python` that can directly calculate the string in the String mode. Now java is also available, as simple as `python`.
+
+#### Example
+
+````java
+public void test_eval(){
+		String a = "(1 + 2) * 4";
+                // (1 + 2) * 4 = 12
+		System.out.println( "(1 + 2) * 4 = " + StrUtil.eval(a));
+}
+````
+
+### 6. more
 
 **to learn more, refer to the API documentation**
